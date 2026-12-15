@@ -3,6 +3,7 @@ package neton.http.h2
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
@@ -261,6 +262,9 @@ class HyperH2ServerTest {
                     upgraded.close()
                 }
             }
+            // The client drops these streams before awaiting the response. Keep CONNECT
+            // pending until the reset arrives so a fast 200 cannot win the race.
+            if (authority == "localhost_0") awaitCancellation()
             Response.builder().status(200).body(EmptyBody as Body)
         }
 
