@@ -17,8 +17,6 @@ kotlin {
     }
     linuxX64(); linuxArm64()
     macosArm64()
-    @Suppress("DEPRECATION_ERROR") // Only the standalone Kotlin 2.4 build still declares Intel macOS.
-    if (org.jetbrains.kotlin.gradle.plugin.getKotlinPluginVersion(logger).startsWith("2.4.")) macosX64()
     mingwX64()
     iosArm64(); iosSimulatorArm64(); iosX64()
     androidNativeArm64(); androidNativeArm32(); androidNativeX64(); androidNativeX86()
