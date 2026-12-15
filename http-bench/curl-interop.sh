@@ -36,11 +36,13 @@ check "POST small" "$($C -s --data-binary @"$TMP/small" "$URL/p")" "POST $T/p $V
 check "PUT from stdin (streamed)" "$($C -s -T - "$URL/put" < "$TMP/5m")" "PUT $T/put $V len=5000000 fnv=$F5 trailers="
 check "unknown-length response" "$($C -s "$URL/chunked" | tr '\n' '|')" "GET $T/chunked $V len=0 fnv=$FE trailers=|second piece|third piece|"
 $C -s -o "$TMP/big" "$URL/big"
-check "1 MiB response" "$(stat -c %s "$TMP/big") $(head -c 26 "$TMP/big")" "1048576 abcdefghijklmnopqrstuvwxyz"
+check "1 MiB response" "$(wc -c < "$TMP/big" | tr -d "[:space:]") $(head -c 26 "$TMP/big")" "1048576 abcdefghijklmnopqrstuvwxyz"
 check "HEAD" "$($C -s -I "$URL/big" | tr -d '\r' | grep -i '^content-length')" "content-length: 1048576"
 check "HEAD has no body" "$($C -s -I "$URL/big" -w '%{size_download}' -o /dev/null)" "0"
-$C -s -v "$URL/k1" "$URL/k2" -o /dev/null -o /dev/null 2> "$TMP/ka"
-check "connection reuse" "$(grep -c 'Re-using existing connection' "$TMP/ka")" "1"
+# Per-transfer counters work across curl versions and both HTTP protocols.
+# Require two successful responses and exactly one new connection in total.
+reuse=$($C -sS --fail -w '%{http_code}:%{num_connects} ' -o /dev/null "$URL/k1" -o /dev/null "$URL/k2") || reuse=failed
+check "connection reuse" "$reuse" "200:1 200:0 "
 check "Date header" "$($C -s -I "$URL/" | grep -ci '^date: ')" "1"
 if [ "$H2" = 1 ]; then
     check "POST 5 MB" "$($C -s --data-binary @"$TMP/5m" "$URL/up")" "POST $T/up $V len=5000000 fnv=$F5 trailers="
