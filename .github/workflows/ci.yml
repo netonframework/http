@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: macOS kqueue, os: macos-15, task: macosArm64Test, driver: "", transport: "" }
+          - { name: macOS kqueue, os: macos-26, task: macosArm64Test, driver: "", transport: "" }
           - { name: Linux epoll, os: ubuntu-latest, task: linuxX64Test, driver: epoll, transport: "" }
           - { name: Linux epoll TCP, os: ubuntu-latest, task: linuxX64Test, driver: epoll, transport: tcp }
           - { name: Linux io_uring, os: ubuntu-latest, task: linuxX64Test, driver: iouring, transport: "" }
@@ -72,7 +72,7 @@ jobs:
 
   build-all-targets:
     name: compile (all targets)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - name: Select supported Xcode
@@ -173,7 +173,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15, windows-latest]
+        os: [ubuntu-latest, macos-26-intel, windows-latest]
         jdk: ['8', '21']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
