@@ -11,9 +11,8 @@ measurements: [SPEC.md](SPEC.md).
 
 ## Status
 
-Release coordinate: `com.netonstream:http:0.2.0`, built against `com.netonstream:io:0.3.2`. 0.2.0 adds the pooling
-client (`neton.http.client`) and HTTP/2 server handshake, idle and body-read timeouts. Kotlin 2.4.20 (the build refuses anything lower), native
-targets only (Linux, macOS, iOS, Android native, Windows mingw).
+Candidate coordinate: `com.netonstream:http:0.4.0`, built against `com.netonstream:io:0.5.0`.
+Kotlin 2.5.0, JVM and Native (Linux, macOS ARM64, iOS, Android Native, Windows mingw).
 
 | Area | State |
 |---|---|
